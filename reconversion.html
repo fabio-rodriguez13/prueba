@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo | Reconversión Laboral y Accesibilidad (Segmento 3)</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="header-container">
+      <div class="brand-title">
+        <span>Conecta Empleo</span>
+        <span class="brand-badge">HCI UX/UI</span>
+      </div>
+      <nav class="main-nav" aria-label="Navegación por segmentos">
+        <a href="./index.html" class="nav-link">1. Primer Empleo</a>
+        <a href="./profesionales.html" class="nav-link">2. Profesionales</a>
+        <a href="./reconversion.html" class="nav-link" aria-current="page">3. Reconversión y Accesibilidad</a>
+      </nav>
+      <div class="a11y-toolbar" role="group" aria-label="Controles de accesibilidad">
+        <button type="button" class="btn-a11y" id="toggle-font" aria-pressed="false">A+ Texto</button>
+        <button type="button" class="btn-a11y" id="toggle-contrast" aria-pressed="false">Alto Contraste</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <section class="page-intro">
+      <h1>Segmento 3: Reconversión Laboral y Asistencia Accesible</h1>
+      <p>Descubre nuevos sectores compatibles con lo que ya sabes hacer, usando tu voz o texto simple y sin volver a llenar formularios repetitivos.</p>
+    </section>
+
+    <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite">
+      <span id="status-text"></span>
+      <button type="button" class="btn btn-outline btn-sm" id="close-status">Cerrar aviso</button>
+    </div>
+
+    <!-- Barra de accesibilidad guiada y progreso claro -->
+    <section class="card" style="margin-bottom: 1.5rem;" aria-label="Asistencia de lectura y pasos">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+        <div class="stepper" style="margin-bottom: 0;">
+          <span class="step-pill active">Paso 1: Tus habilidades</span>
+          <span class="step-pill">Paso 2: Elegir nuevo sector</span>
+          <span class="step-pill">Paso 3: Envío en 1 clic</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-leer-guia">
+          Escuchar instrucciones en audio
+        </button>
+      </div>
+    </section>
+
+    <div class="two-col-layout">
+      <!-- Interfaz Multimodal (Voz + Texto) + Traductor de habilidades transferibles (IA con control) -->
+      <section class="ai-panel" aria-labelledby="titulo-multimodal">
+        <div class="card-header">
+          <h2 id="titulo-multimodal">Cuéntanos qué sabes hacer</h2>
+          <span class="badge badge-ai">Interfaz Multimodal + IA</span>
+        </div>
+
+        <p>Describe tu experiencia previa con tus propias palabras (hablando o escribiendo). La IA identificará habilidades transferibles que tú podrás editar o eliminar.</p>
+
+        <div class="form-group">
+          <label for="texto-experiencia">Tu experiencia previa en lenguaje natural</label>
+          <textarea id="texto-experiencia" rows="3">Trabajé 4 años atendiendo clientes en tienda, organizando inventarios en Excel y coordinando entregas con proveedores.</textarea>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn btn-secondary" id="btn-voz-simulada">
+            Usar dictado por voz
+          </button>
+          <button type="button" class="btn btn-accent" id="btn-traducir-habilidades">
+            Identificar sectores compatibles
+          </button>
+        </div>
+
+        <div id="resultado-ia-s3" class="ai-explanation">
+          <strong>Sectores sugeridos por IA (editables):</strong>
+          <ul id="lista-sectores-ia" style="margin: 0.5rem 0 0.5rem 1.2rem;">
+            <li>
+              <strong>Analista de Operaciones Logísticas</strong> (por tu manejo de inventarios y proveedores)
+              <button type="button" class="btn btn-outline btn-sm btn-quitar-sector" style="margin-left: 0.4rem;">Quitar</button>
+            </li>
+            <li style="margin-top: 0.4rem;">
+              <strong>Especialista de Soporte al Cliente Digital</strong> (por tus 4 años de atención directa)
+              <button type="button" class="btn btn-outline btn-sm btn-quitar-sector" style="margin-left: 0.4rem;">Quitar</button>
+            </li>
+          </ul>
+          <p style="font-size: 0.82rem; color: var(--text-muted);">Tú decides qué sector conservar antes de continuar.</p>
+        </div>
+      </section>
+
+      <!-- Postulación en un paso con autocompletado progresivo (Prevención de abandono) -->
+      <section class="card" aria-labelledby="titulo-form-rapido">
+        <h2 id="titulo-form-rapido">Postulación Rápida (Datos Precargados)</h2>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">Hemos recuperado tus datos básicos para evitar que los escribas de nuevo.</p>
+
+        <form id="form-reconversion">
+          <div class="form-group" style="margin-bottom: 0.8rem;">
+            <label for="nombre-s3">Nombre completo (precargado)</label>
+            <input type="text" id="nombre-s3" value="Carlos Mendoza Quispe" required>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0.8rem;">
+            <label for="sector-elegido-s3">Sector destino seleccionado</label>
+            <select id="sector-elegido-s3">
+              <option value="Analista de Operaciones Logísticas">Analista de Operaciones Logísticas</option>
+              <option value="Especialista de Soporte al Cliente Digital">Especialista de Soporte al Cliente Digital</option>
+              <option value="Asistente Administrativo Digital">Asistente Administrativo Digital</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="horario-s3">Disponibilidad preferida</label>
+            <select id="horario-s3">
+              <option value="Tiempo completo">Tiempo completo</option>
+              <option value="Medio tiempo">Medio tiempo</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-accent" style="width: 100%;">
+            Confirmar y enviar postulación en 1 paso
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Conecta Empleo · Prototipo UX/UI (HCI 1ASI0784) · Regla de color 60-30-10 y Diseño Centrado en el Usuario
+  </footer>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>

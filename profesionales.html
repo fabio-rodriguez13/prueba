@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo | Profesionales con Experiencia (Segmento 2)</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="header-container">
+      <div class="brand-title">
+        <span>Conecta Empleo</span>
+        <span class="brand-badge">HCI UX/UI</span>
+      </div>
+      <nav class="main-nav" aria-label="Navegación por segmentos">
+        <a href="./index.html" class="nav-link">1. Primer Empleo</a>
+        <a href="./profesionales.html" class="nav-link" aria-current="page">2. Profesionales</a>
+        <a href="./reconversion.html" class="nav-link">3. Reconversión y Accesibilidad</a>
+      </nav>
+      <div class="a11y-toolbar" role="group" aria-label="Controles de accesibilidad">
+        <button type="button" class="btn-a11y" id="toggle-font" aria-pressed="false">A+ Texto</button>
+        <button type="button" class="btn-a11y" id="toggle-contrast" aria-pressed="false">Alto Contraste</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <section class="page-intro">
+      <h1>Segmento 2: Profesionales con Experiencia Laboral</h1>
+      <p>Verifica requisitos indispensables antes de postular, compara condiciones lado a lado y controla en tiempo real el estado y privacidad de tu CV.</p>
+    </section>
+
+    <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite">
+      <span id="status-text"></span>
+      <button type="button" class="btn btn-outline btn-sm" id="close-status">Cerrar aviso</button>
+    </div>
+
+    <!-- Panel de Trazabilidad de Postulaciones y Control de Privacidad -->
+    <section class="two-col-layout" style="margin-bottom: 1.5rem;">
+      <div class="card">
+        <div class="card-header">
+          <h2>Estado de tu postulación activa: Arquitecto de Soluciones Cloud</h2>
+          <span class="badge badge-info">Actualizado hoy</span>
+        </div>
+        <div class="stepper" aria-label="Progreso de selección">
+          <span class="step-pill done">1. CV Enviado</span>
+          <span class="step-pill done">2. Filtro Técnico Superado</span>
+          <span class="step-pill active">3. Entrevista Técnica (Jueves 10:00)</span>
+          <span class="step-pill">4. Oferta Final</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">Recibirás notificación inmediata tras cada evaluación sin incertidumbre.</p>
+      </div>
+
+      <div class="card">
+        <h2>Control de Privacidad de Documentos</h2>
+        <p style="font-size: 0.88rem;">Define quién puede visualizar tu CV y certificados:</p>
+        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+          <input type="checkbox" id="privacidad-cv" checked>
+          <span>Visible solo para empresas a las que postulo</span>
+        </label>
+        <p id="estado-privacidad" class="badge badge-success" style="width: fit-content;">Modo protegido activo</p>
+      </div>
+    </section>
+
+    <!-- Analizador Inteligente de Compatibilidad (IA con evidencia verificable y control manual) -->
+    <section aria-labelledby="titulo-vacantes-s2">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+        <h2 id="titulo-vacantes-s2" style="color: var(--brand-secondary);">Vacantes y Verificador de Requisitos Indispensables</h2>
+        <span class="badge badge-ai">Análisis de compatibilidad IA verificable</span>
+      </div>
+
+      <div class="cards-grid" style="margin-bottom: 1.5rem;">
+        <article class="card">
+          <div class="card-header">
+            <h3>Líder Técnico Frontend</h3>
+            <span class="badge badge-success">Cumple 4/4 requisitos</span>
+          </div>
+          <p><strong>Empresa:</strong> FinTech Global · <strong>Sueldo:</strong> S/ 8,500 · <strong>Modalidad:</strong> Remoto</p>
+          <div class="ai-explanation">
+            <strong>Evidencia IA:</strong> Cumples React (3+ años), Liderazgo y Arquitectura. Todos los requisitos indispensables están cubiertos.
+          </div>
+          <div class="btn-group">
+            <label class="btn btn-outline btn-sm" style="cursor: pointer;">
+              <input type="checkbox" class="chk-comparar" value="lider-frontend" checked> Comparar
+            </label>
+            <button type="button" class="btn btn-accent btn-sm btn-postular" data-puesto="Líder Técnico Frontend">
+              Postular con 1 clic
+            </button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3>Product Manager Senior</h3>
+            <span class="badge badge-warning">Cumple 3/4 (Alerta requisito)</span>
+          </div>
+          <p><strong>Empresa:</strong> RetailCorp · <strong>Sueldo:</strong> S/ 9,200 · <strong>Modalidad:</strong> Híbrido</p>
+          <div class="ai-explanation">
+            <strong>Prevención de error (IA):</strong> La vacante exige <em>Certificación PMP vigente</em> (no figura en tu perfil). Puedes acreditar experiencia equivalente o evitar una postulación fallida.
+          </div>
+          <div class="btn-group">
+            <label class="btn btn-outline btn-sm" style="cursor: pointer;">
+              <input type="checkbox" class="chk-comparar" value="pm-senior" checked> Comparar
+            </label>
+            <button type="button" class="btn btn-outline btn-sm btn-acreditar" data-puesto="Product Manager Senior">
+              Acreditar requisito manual
+            </button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3>Especialista UX Research</h3>
+            <span class="badge badge-success">Cumple 4/4 requisitos</span>
+          </div>
+          <p><strong>Empresa:</strong> Banca Digital · <strong>Sueldo:</strong> S/ 7,800 · <strong>Modalidad:</strong> Híbrido</p>
+          <div class="ai-explanation">
+            <strong>Evidencia IA:</strong> Coincidencia total en investigación con usuarios, pruebas de usabilidad y métricas SUS.
+          </div>
+          <div class="btn-group">
+            <label class="btn btn-outline btn-sm" style="cursor: pointer;">
+              <input type="checkbox" class="chk-comparar" value="ux-research"> Comparar
+            </label>
+            <button type="button" class="btn btn-accent btn-sm btn-postular" data-puesto="Especialista UX Research">
+              Postular con 1 clic
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Comparador lado a lado -->
+    <section aria-labelledby="titulo-comparador">
+      <h2 id="titulo-comparador" style="color: var(--brand-secondary); margin-bottom: 0.75rem;">Comparador Lado a Lado de Oportunidades Seleccionadas</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Criterio de Decisión</th>
+              <th id="col-lider-frontend">Líder Técnico Frontend</th>
+              <th id="col-pm-senior">Product Manager Senior</th>
+              <th id="col-ux-research" style="display: none;">Especialista UX Research</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Remuneración mensual</strong></td>
+              <td class="cell-lider-frontend">S/ 8,500</td>
+              <td class="cell-pm-senior">S/ 9,200</td>
+              <td class="cell-ux-research" style="display: none;">S/ 7,800</td>
+            </tr>
+            <tr>
+              <td><strong>Modalidad y ubicación</strong></td>
+              <td class="cell-lider-frontend">100% Remoto</td>
+              <td class="cell-pm-senior">Híbrido (San Isidro)</td>
+              <td class="cell-ux-research" style="display: none;">Híbrido (Miraflores)</td>
+            </tr>
+            <tr>
+              <td><strong>Beneficios destacados</strong></td>
+              <td class="cell-lider-frontend">EPS 100% + Bono anual</td>
+              <td class="cell-pm-senior">Seguro privado + Utilidades</td>
+              <td class="cell-ux-research" style="display: none;">EPS + Presupuesto cursos</td>
+            </tr>
+            <tr>
+              <td><strong>Crecimiento profesional</strong></td>
+              <td class="cell-lider-frontend">Línea a Engineering Manager</td>
+              <td class="cell-pm-senior">Línea a Head of Product</td>
+              <td class="cell-ux-research" style="display: none;">Línea a Design Lead</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Conecta Empleo · Prototipo UX/UI (HCI 1ASI0784) · Regla de color 60-30-10 y Diseño Centrado en el Usuario
+  </footer>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>

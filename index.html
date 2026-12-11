@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo | Primer Empleo y Prácticas (Segmento 1)</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="header-container">
+      <div class="brand-title">
+        <span>Conecta Empleo</span>
+        <span class="brand-badge">HCI UX/UI</span>
+      </div>
+      <nav class="main-nav" aria-label="Navegación por segmentos">
+        <a href="./index.html" class="nav-link" aria-current="page">1. Primer Empleo</a>
+        <a href="./profesionales.html" class="nav-link">2. Profesionales</a>
+        <a href="./reconversion.html" class="nav-link">3. Reconversión y Accesibilidad</a>
+      </nav>
+      <div class="a11y-toolbar" role="group" aria-label="Controles de accesibilidad">
+        <button type="button" class="btn-a11y" id="toggle-font" aria-pressed="false">A+ Texto</button>
+        <button type="button" class="btn-a11y" id="toggle-contrast" aria-pressed="false">Alto Contraste</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <section class="page-intro">
+      <h1>Segmento 1: Estudiantes Universitarios y Recién Egresados</h1>
+      <p>Explora prácticas y puestos junior sin años de experiencia exigidos, entiende términos técnicos al instante y organiza tus fechas límite.</p>
+    </section>
+
+    <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite">
+      <span id="status-text"></span>
+      <button type="button" class="btn btn-outline btn-sm" id="close-status">Cerrar aviso</button>
+    </div>
+
+    <!-- Funcionalidad 1: Buscador con filtros de nivel inicial -->
+    <section class="filter-bar" aria-label="Filtros de búsqueda nivel inicial">
+      <div class="form-group">
+        <label for="search-s1">Buscar puesto o área</label>
+        <input type="text" id="search-s1" placeholder="Ej. Desarrollo Web, Datos, Diseño UX...">
+      </div>
+      <div class="form-group">
+        <label for="modalidad-s1">Modalidad</label>
+        <select id="modalidad-s1">
+          <option value="todas">Todas las modalidades</option>
+          <option value="Híbrido">Híbrido (compatible con clases)</option>
+          <option value="Remoto">100% Remoto</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="nivel-s1">Nivel requerido</label>
+        <select id="nivel-s1">
+          <option value="todos">Sin experiencia / Junior</option>
+          <option value="Prácticas">Prácticas Preprofesionales</option>
+          <option value="Junior">Egresado / Junior</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-secondary" id="btn-filtrar-s1">Filtrar ofertas</button>
+    </section>
+
+    <div class="two-col-layout">
+      <!-- Columna izquierda: Ofertas con Glosario (Revelación) y Guardado con Alerta -->
+      <section aria-labelledby="titulo-ofertas-s1">
+        <h2 id="titulo-ofertas-s1" style="margin-bottom: 0.9rem; color: var(--brand-secondary);">Oportunidades Verificadas (Sin Experiencia Previa)</h2>
+        <div class="cards-grid" id="lista-ofertas-s1">
+          
+          <article class="card oferta-card" data-modalidad="Híbrido" data-nivel="Prácticas" data-titulo="Practicante de Desarrollo Frontend">
+            <div class="card-header">
+              <h3>Practicante de Desarrollo Frontend</h3>
+              <span class="badge badge-success">Prácticas</span>
+            </div>
+            <p><strong>Empresa:</strong> TechAndes Digital · <strong>Modalidad:</strong> Híbrido</p>
+            <p><strong>Subvención:</strong> S/ 1,300 · <strong>Cierre:</strong> En 3 días</p>
+            
+            <!-- Revelación progresiva: Glosario de términos técnicos -->
+            <div>
+              <button type="button" class="btn btn-outline btn-sm btn-glosario" aria-expanded="false">
+                ¿Qué significa "Stack Agile &amp; CI/CD"?
+              </button>
+              <div class="glossary-box hidden">
+                <strong>Traducción sencilla:</strong> Trabajarás en equipo organizando tareas semanales (Agile) y subiendo cambios de código de forma ordenada (CI/CD). No requiere certificación previa.
+              </div>
+            </div>
+
+            <div class="btn-group">
+              <button type="button" class="btn btn-outline btn-sm btn-alerta" data-puesto="Practicante de Desarrollo Frontend" data-cierre="3 días">
+                Guardar con alerta
+              </button>
+              <button type="button" class="btn btn-accent btn-sm btn-postular" data-puesto="Practicante de Desarrollo Frontend">
+                Postular ahora
+              </button>
+            </div>
+          </article>
+
+          <article class="card oferta-card" data-modalidad="Remoto" data-nivel="Junior" data-titulo="Analista Junior de Experiencia de Usuario">
+            <div class="card-header">
+              <h3>Analista Junior de Experiencia de Usuario</h3>
+              <span class="badge badge-info">Junior</span>
+            </div>
+            <p><strong>Empresa:</strong> InnovaLab Perú · <strong>Modalidad:</strong> Remoto</p>
+            <p><strong>Remuneración:</strong> S/ 2,400 · <strong>Cierre:</strong> En 5 días</p>
+            
+            <div>
+              <button type="button" class="btn btn-outline btn-sm btn-glosario" aria-expanded="false">
+                ¿Qué significa "Wireframing y Testing"?
+              </button>
+              <div class="glossary-box hidden">
+                <strong>Traducción sencilla:</strong> Dibujar bocetos de pantallas antes de programarlas y observar cómo los usuarios las prueban para mejorarlas.
+              </div>
+            </div>
+
+            <div class="btn-group">
+              <button type="button" class="btn btn-outline btn-sm btn-alerta" data-puesto="Analista Junior de Experiencia de Usuario" data-cierre="5 días">
+                Guardar con alerta
+              </button>
+              <button type="button" class="btn btn-accent btn-sm btn-postular" data-puesto="Analista Junior de Experiencia de Usuario">
+                Postular ahora
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Columna derecha: IA Explicable (Mapa de brechas y rutas de capacitación) -->
+      <aside class="ai-panel" aria-labelledby="titulo-ia-s1">
+        <div class="card-header">
+          <h2 id="titulo-ia-s1">Ruta de Capacitación</h2>
+          <span class="badge badge-ai">Sugerido por IA</span>
+        </div>
+        
+        <div class="ai-explanation">
+          <strong>¿Por qué ves esto?</strong> Basado en tu perfil de <em>Ingeniería de Software</em> y disponibilidad <em>Híbrida</em>. Las sugerencias son orientativas y puedes editarlas.
+        </div>
+
+        <div id="ai-criterios-edit" class="hidden" style="background: var(--bg-dominant); padding: 0.7rem; border-radius: 6px; border: 1px solid var(--border-subtle);">
+          <label for="input-meta-s1">Ajusta tu meta profesional:</label>
+          <select id="input-meta-s1" style="margin: 0.4rem 0;">
+            <option value="Desarrollo Web y Accesibilidad">Desarrollo Web y Accesibilidad</option>
+            <option value="Análisis de Datos con Python">Análisis de Datos con Python</option>
+            <option value="Diseño UX/UI y Prototipado">Diseño UX/UI y Prototipado</option>
+          </select>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-guardar-meta-s1">Actualizar ruta</button>
+        </div>
+
+        <div id="ai-cursos-lista">
+          <div style="margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-subtle);">
+            <p><strong id="curso-1-titulo">1. Taller Práctico: Accesibilidad Web WCAG</strong></p>
+            <p style="font-size: 0.86rem; color: var(--text-muted);">Cierra brecha en 75% de ofertas Frontend junior · Gratis (2 semanas)</p>
+          </div>
+          <div>
+            <p><strong id="curso-2-titulo">2. Mentoría Grupal: Tu primer portafolio en GitHub</strong></p>
+            <p style="font-size: 0.86rem; color: var(--text-muted);">Jueves 19:00 · Con líderes técnicos</p>
+          </div>
+        </div>
+
+        <!-- Mecanismos de control humano (Human-AI Interaction) -->
+        <div class="btn-group">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-editar-ia-s1">Editar criterios</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-descartar-ia-s1">Ocultar sugerencia</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Conecta Empleo · Prototipo UX/UI (HCI 1ASI0784) · Regla de color 60-30-10 y Diseño Centrado en el Usuario
+  </footer>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
